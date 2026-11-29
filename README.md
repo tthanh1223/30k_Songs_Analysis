@@ -6,27 +6,53 @@ CSC17104 - Programming for Data Science, Final Project.
 
 | Member | Student ID | Questions owned | Other tasks |
 |---|---|---|---|
-| Vo Thai Thanh | TODO | TODO | TODO |
-| TODO | TODO | TODO | TODO |
-| TODO | TODO | TODO | TODO |
+| Vo Thai Thanh | TODO | Q4, Q6 | Data collection & EDA (`01a`, `01b`), shared code in `src/` |
+| Nguyen Tuan Lam | TODO | Q1, Q3 | TODO |
+| Nguyen Duc Tam | TODO | Q2, Q5 | TODO |
 
 ## Dataset
 
 - **Name:** 30000 Spotify Songs
-- **Source:** TidyTuesday 2020-01-21 - https://github.com/rfordatascience/tidytuesday/tree/master/data/2020/2020-01-21 (also on Kaggle: TODO link)
-- **Collected by / how:** TODO (who, when, how)
-- **License:** TODO
-- **Related public notebooks:** TODO (list them and explain how our questions differ)
+- **Source:** TidyTuesday 2020-01-21 - https://github.com/rfordatascience/tidytuesday/tree/master/data/2020/2020-01-21 (also on Kaggle: https://www.kaggle.com/datasets/joebeachcapital/30000-spotify-songs)
+- **Collected by / how:** Kaylin Pavlik, via the Spotify Web API with the R package `spotifyr`, from public playlists; published by the R4DS community (TidyTuesday) on 2020-01-21. The Kaggle copy was re-uploaded by Joakim Arvidsson in 2023. Details in `01a`.
+- **License:** TidyTuesday repository: CC0-1.0. Kaggle copy: Open Database License (ODbL v1.0).
+- **Related public notebooks:**
+  - Adam Miller, *Classifying Songs by Genre using its Features* (UC Irvine Math 10, 2024) - https://rayzhangzirui.github.io/math10sp24/final_project_demo/milleradamchristopher.html. Looks at correlations between features and uses k-means clustering to group songs by genre. Our Q6 is supervised (labels known), splits train/test by artist to avoid leakage, compares models by macro-F1 and analyses errors on multi-genre tracks.
+  - Calum Webb, *Tidy Tuesday 21/01/2020: Spotifyr. Hierarchical clusters of popular songs by audio features* - https://cjrwebb.github.io/posts/spotifyr/. A dendrogram of popular songs from hierarchical clustering on audio features, made as a visualisation. We do not cluster; our questions test trends and popularity gaps with confidence intervals.
+  - TODO: other members add notebooks they read for Q1, Q2, Q3, Q5.
 
 ## Questions
 
 | # | Question | Owner | Type | Criteria |
 |---|---|---|---|---|
-| Q1 | TODO | TODO | ML / non-ML | TODO |
+| Q1 | How do variants (remix, remaster, edit, live, acoustic) and featured-artist songs differ from originals in popularity and audio features? | Nguyen Tuan Lam | non-ML | D3, D4, D5, D6 |
+| Q2 | TODO | Nguyen Duc Tam | TODO | TODO |
+| Q3 | Which genre keeps its older songs popular the longest? | Nguyen Tuan Lam | non-ML | D2, D4, D5, D6 |
+| Q4 | Are songs getting shorter in the streaming era, and are shorter songs more popular? | Vo Thai Thanh | non-ML | D2, D4, D6 |
+| Q5 | TODO | Nguyen Duc Tam | TODO | TODO |
+| Q6 | Can audio features predict a song's genre? | Vo Thai Thanh | ML | D6 |
+
+## References
+
+Methods used in Q4 and Q6 follow the official documentation below.
+
+- Dataset and column definitions: TidyTuesday README (link above); Spotify Web API, audio features - https://developer.spotify.com/documentation/web-api/reference/get-audio-features
+- Spearman correlation (Q4): `scipy.stats.spearmanr` - https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.spearmanr.html
+- Bootstrap percentile confidence interval (Q4): B. Efron, R. Tibshirani, *An Introduction to the Bootstrap*, Chapman & Hall, 1993 (ch. 13)
+- Cross-validation with groups, `GroupKFold`, `StratifiedGroupKFold` (Q6) - https://scikit-learn.org/stable/modules/cross_validation.html
+- `Pipeline`, `ColumnTransformer` (Q6) - https://scikit-learn.org/stable/modules/compose.html
+- `HistGradientBoostingClassifier` (Q6) - https://scikit-learn.org/stable/modules/ensemble.html
+- Macro-averaged F1 (Q6) - https://scikit-learn.org/stable/modules/model_evaluation.html
+- Permutation importance (Q6) - https://scikit-learn.org/stable/modules/permutation_importance.html
 
 ## Key findings
 
-TODO
+- **Q1:** Songs with a featured artist have a median popularity 12 points higher (53 vs 41), and the gap holds in all 6 genres. A remix scores 17 points below the original version of the same song; remaster is the only variant that beats its own original (+6).
+- **Q2:** TODO
+- **Q3:** `rock` keeps old songs popular best (1960s–1990s medians 50–59.5, above `rock` from the 2010s at 38), then `pop`. `r&b` loses the most. The dip in the 2000s comes mostly from songs with `track_popularity == 0`.
+- **Q4:** Median song length fell from 4.61 minutes (1990) to 3.21 minutes (2019), and every genre got shorter during 2010–2020. Within 2016–2020, songs of 2.5–3.5 minutes are more popular than songs over 4 minutes only in `pop` (+9), `edm` (+8) and `r&b` (+5); `rock`, `latin` and `rap` show no clear gap.
+- **Q5:** TODO
+- **Q6:** The best model (tuned `HistGradientBoosting`, split by artist) reaches macro-F1 0.5424 on the test set, against 0.0529 for a dummy baseline. `edm`, `rock` and `rap` are easy; `pop`, `latin` and `r&b` are hard. `tempo` and `danceability` matter most.
 
 ## How to run
 
@@ -42,8 +68,12 @@ jupyter lab                      # then run notebooks/ in order: 01 -> 02 -> 03
 ```
 README.md, environment.yml, LLM_USAGE.md
 data/raw/, data/processed/   # not committed, created by src/download_data.py
-src/                         # reusable Python modules
-notebooks/                   # 01_collection_exploration, 02_analysis, 03_ml_question
+src/                         # load.py (loading, genre rules), preprocess.py (derived columns, filters), download_data.py
+notebooks/
+  01a_collection_overview_numeric.ipynb        # data collection, overview, numeric columns
+  01b_categorical_missing_relationships.ipynb  # categorical columns, missing values, relationships
+  02_q<k>_<name>.ipynb                         # one per non-ML question (Q1-Q5)
+  03_q6_genre_classification.ipynb             # ML question
 slides.pdf
 ```
 
@@ -68,10 +98,10 @@ Two people editing the same notebook almost always ends in a merge conflict that
 
 | File | Owner |
 |---|---|
-| `notebooks/01_collection_exploration.ipynb` | Vo Thai Thanh |
+| `notebooks/01a_*.ipynb`, `notebooks/01b_*.ipynb` | Vo Thai Thanh |
 | `notebooks/02_q<k>_<name>.ipynb` (one per non-ML question) | question owner |
 | `notebooks/03_q<k>_<name>.ipynb` (one per ML question) | question owner |
-| `src/` (shared loading and cleaning functions) | TODO |
+| `src/` (shared loading and cleaning functions) | Vo Thai Thanh |
 | `README.md`, `slides.pdf` | TODO |
 
 Want a change in a file you do not own? Ask its owner, or open an issue.
