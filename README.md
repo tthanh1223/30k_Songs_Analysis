@@ -47,9 +47,9 @@ Methods used in Q4 and Q6 follow the official documentation below.
 
 ## Key findings
 
-- **Q1:** Songs with a featured artist have a median popularity 12 points higher (53 vs 41), and the gap holds in all 6 genres. A remix scores 17 points below the original version of the same song; remaster is the only variant that beats its own original (+6).
+- **Q1:** Songs with a featured artist have a median popularity 12 points higher (53 vs 41), and the gap holds in all 6 genres. Against the original version of the same song, a remix scores 17 points lower, a live version 23 and an acoustic version 22. A remaster is slightly higher (+6 over 178 pairs), but its 95% CI [0, 13.5] touches 0, so the gain is not certain.
 - **Q2:** TODO
-- **Q3:** `rock` keeps old songs popular best (1960s–1990s medians 50–59.5, above `rock` from the 2010s at 38), then `pop`. `r&b` loses the most. The dip in the 2000s comes mostly from songs with `track_popularity == 0`.
+- **Q3:** Among songs released before 2000, `rock` (median 52) and `pop` (50.5) are equally popular: the gap of -1.5 has a 95% CI of [-5.5, 3]. `rock` stands out by size, with 2,076 old songs against 256 for `pop`. `r&b` loses the most. The dip in the 2000s comes mostly from songs with `track_popularity == 0`.
 - **Q4:** Median song length fell from 4.61 minutes (1990) to 3.21 minutes (2019), and every genre got shorter during 2010–2020. Within 2016–2020, songs of 2.5–3.5 minutes are more popular than songs over 4 minutes only in `pop` (+9), `edm` (+8) and `r&b` (+5); `rock`, `latin` and `rap` show no clear gap.
 - **Q5:** TODO
 - **Q6:** The best model (tuned `HistGradientBoosting`, split by artist) reaches macro-F1 0.5424 on the test set, against 0.0529 for a dummy baseline. `edm`, `rock` and `rap` are easy; `pop`, `latin` and `r&b` are hard. `tempo` and `danceability` matter most.
