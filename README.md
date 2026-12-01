@@ -6,8 +6,8 @@ CSC17104 - Programming for Data Science, Final Project.
 
 | Member | Student ID | Questions owned | Other tasks |
 |---|---|---|---|
-| Vo Thai Thanh | TODO | Q4, Q6 | Data collection & EDA (`01a`, `01b`), shared code in `src/` |
-| Nguyen Tuan Lam | TODO | Q1, Q3 | TODO |
+| Vo Thai Thanh | 24122023 | Q4, Q6 | Data collection & EDA (`01a`, `01b`), shared code in `src/` |
+| Nguyen Tuan Lam | 24122006 | Q1, Q3 | `01b` sections 2.3–2.6; notebooks `02_q1_variants`, `02_q3_genre_longevity` |
 | Nguyen Duc Tam | 24122013 | Q2, Q5 | Notebooks `02_q2_vocal_instrumental`, `02_q5_major_minor` |
 
 ## Dataset
@@ -19,7 +19,6 @@ CSC17104 - Programming for Data Science, Final Project.
 - **Related public notebooks:**
   - Adam Miller, *Classifying Songs by Genre using its Features* (UC Irvine Math 10, 2024) - https://rayzhangzirui.github.io/math10sp24/final_project_demo/milleradamchristopher.html. Looks at correlations between features and uses k-means clustering to group songs by genre. Our Q6 is supervised (labels known), splits train/test by artist to avoid leakage, compares models by macro-F1 and analyses errors on multi-genre tracks.
   - Calum Webb, *Tidy Tuesday 21/01/2020: Spotifyr. Hierarchical clusters of popular songs by audio features* - https://cjrwebb.github.io/posts/spotifyr/. A dendrogram of popular songs from hierarchical clustering on audio features, made as a visualisation. We do not cluster; our questions test trends and popularity gaps with confidence intervals.
-  - TODO: other members add notebooks they read for Q1, Q2, Q3, Q5.
 
 ## Questions
 
@@ -105,7 +104,7 @@ Two people editing the same notebook almost always ends in a merge conflict that
 | `notebooks/02_q<k>_<name>.ipynb` (one per non-ML question) | question owner |
 | `notebooks/03_q<k>_<name>.ipynb` (one per ML question) | question owner |
 | `src/` (shared loading and cleaning functions) | Vo Thai Thanh |
-| `README.md`, `slides.pdf` | TODO |
+| `README.md`, `slides.pdf` | All three members |
 
 Want a change in a file you do not own? Ask its owner, or open an issue.
 
